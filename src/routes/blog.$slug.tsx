@@ -1,7 +1,7 @@
 ﻿import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { BlogDetailPage } from "@/components/blog/blog-page";
 import { getPublicContent } from "@/lib/cms/public";
-import { seo, absoluteUrl } from "@/lib/seo";
+import { seo, absoluteUrl, organizationId } from "@/lib/seo";
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
     const { articles } = await getPublicContent();
@@ -19,17 +19,19 @@ export const Route = createFileRoute("/blog/$slug")({
       ? seo(
           a.metaTitle || a.title,
           a.metaDescription || a.excerpt,
-          `/blog/${a.slug}`,
+          `/blog/${encodeURIComponent(a.slug)}`,
           {
             "@type": "BlogPosting",
             headline: a.title,
             keywords: [a.focusKeyword, a.secondaryKeywords].filter(Boolean).join(", "),
-            ...(a.publishedAt ? { datePublished: a.publishedAt } : {}),
-            ...(a.updatedAt ? { dateModified: a.updatedAt } : {}),
+            datePublished: a.date,
             image: absoluteUrl(a.ogImage || a.image || "/social-card.png"),
-            author: { "@type": "Organization", name: "Webakoof Editorial" },
-            publisher: { "@type": "Organization", name: "Webakoof" },
-            mainEntityOfPage: absoluteUrl(`/blog/${a.slug}`),
+            author:
+              a.author && a.author !== "Webakoof Editorial"
+                ? { name: a.author }
+                : { "@type": "Organization", name: "Webakoof Editorial" },
+            publisher: { "@id": organizationId },
+            mainEntityOfPage: { "@id": absoluteUrl(`/blog/${encodeURIComponent(a.slug)}#webpage`) },
           },
           a.ogImage || a.image,
         )

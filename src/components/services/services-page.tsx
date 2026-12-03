@@ -342,7 +342,9 @@ export function ServiceDetailPage({ service: s }: { service: Service }) {
             {serviceFaqs(s).map(([q, a], i) => (
               <AccordionItem value={`faq-${i}`} key={q}>
                 <AccordionTrigger>{q}</AccordionTrigger>
-                <AccordionContent>{a}</AccordionContent>
+                <AccordionContent forceMount className="data-[state=closed]:hidden">
+                  {a}
+                </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
