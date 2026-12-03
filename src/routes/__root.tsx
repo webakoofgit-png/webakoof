@@ -9,6 +9,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { trackPublicLinkClick } from "@/lib/analytics";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -143,6 +144,11 @@ gtag('config', 'G-6G8NTLGB7M');`,
 function RootComponent() {
   const { queryClient, content } = Route.useRouteContext();
   const admin = useRouterState({ select: (state) => state.location.pathname.startsWith("/admin") });
+  useEffect(() => {
+    if (admin) return;
+    document.addEventListener("click", trackPublicLinkClick, true);
+    return () => document.removeEventListener("click", trackPublicLinkClick, true);
+  }, [admin]);
 
   return (
     <QueryClientProvider client={queryClient}>

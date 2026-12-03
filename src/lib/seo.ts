@@ -4,6 +4,13 @@ const origin = (
 ).replace(/\/$/, "");
 export const absoluteUrl = (path: string) => new URL(path, origin).href;
 export const siteOrigin = origin;
+export const organizationId = absoluteUrl("/#organization");
+const websiteId = absoluteUrl("/#website");
+const breadcrumbParents: Record<string, string> = {
+  services: "Services",
+  portfolio: "Portfolio",
+  blog: "Blog",
+};
 export function seo(
   title: string,
   description: string,
@@ -11,6 +18,14 @@ export function seo(
   schema?: Record<string, unknown> | Record<string, unknown>[],
   ogImage?: string,
 ) {
+  const canonical = absoluteUrl(path);
+  const [, section, slug] = path.split("/");
+  const parent = slug && section && breadcrumbParents[section];
+  const breadcrumbs = [
+    { name: "Home", item: absoluteUrl("/") },
+    ...(parent ? [{ name: parent, item: absoluteUrl(`/${section}`) }] : []),
+    ...(path === "/" ? [] : [{ name: title, item: canonical }]),
+  ];
   return {
     meta: [
       { title: `${title} | Webakoof` },
@@ -48,6 +63,7 @@ export function seo(
           "@graph": [
             {
               "@type": "Organization",
+              "@id": organizationId,
               name: "Webakoof",
               url: origin,
               logo: absoluteUrl("/webakoof-logo.png"),
@@ -55,27 +71,37 @@ export function seo(
             },
             {
               "@type": "WebSite",
-              "@id": `${origin}/#website`,
+              "@id": websiteId,
               name: "Webakoof",
               url: origin,
+              publisher: { "@id": organizationId },
             },
             {
-              "@type": "WebPage",
-              url: absoluteUrl(path),
+              "@type":
+                path === "/about" ? "AboutPage" : path === "/contact" ? "ContactPage" : "WebPage",
+              "@id": `${canonical}#webpage`,
+              url: canonical,
               name: title,
               description,
               inLanguage: "en",
-              isPartOf: { "@id": `${origin}/#website` },
+              isPartOf: { "@id": websiteId },
+              ...(breadcrumbs.length > 1
+                ? { breadcrumb: { "@id": `${canonical}#breadcrumb` } }
+                : {}),
             },
-            {
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: origin },
-                ...(path === "/"
-                  ? []
-                  : [{ "@type": "ListItem", position: 2, name: title, item: absoluteUrl(path) }]),
-              ],
-            },
+            ...(breadcrumbs.length > 1
+              ? [
+                  {
+                    "@type": "BreadcrumbList",
+                    "@id": `${canonical}#breadcrumb`,
+                    itemListElement: breadcrumbs.map((item, index) => ({
+                      "@type": "ListItem",
+                      position: index + 1,
+                      ...item,
+                    })),
+                  },
+                ]
+              : []),
             ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
           ],
         }).replace(/</g, "\\u003c"),

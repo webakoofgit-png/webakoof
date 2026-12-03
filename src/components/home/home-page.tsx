@@ -73,6 +73,9 @@ export function HomePage() {
                 {hero.mobileImage && (
                   <source media="(max-width: 700px)" srcSet={hero.mobileImage} />
                 )}
+                {hero.image === "/developer-office-hero.png" && (
+                  <source type="image/webp" srcSet="/developer-office-hero.webp" />
+                )}
                 <img
                   src={hero.image || hero.mobileImage}
                   alt={hero.imageAlt}

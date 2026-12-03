@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { InnerHero, Heading } from "@/components/shared/page";
 import { submitEnquiry } from "@/lib/enquiry";
+import { trackConversion } from "@/lib/analytics";
 import { notifyContactEmail } from "@/lib/web3forms";
 import { useContent } from "@/lib/cms/context";
 import {
@@ -57,6 +58,7 @@ export function ContactPage() {
         },
       });
       if (result.ok) {
+        trackConversion("generate_lead");
         try {
           await notifyContactEmail(
             Object.fromEntries(

@@ -68,6 +68,12 @@ export default {
     if (request.method === "GET" || request.method === "HEAD") {
       const url = new URL(request.url);
       const destination = legacyPageRedirects.get(url.pathname);
+      if (url.hostname === "www.webakoof.com") {
+        const canonical = new URL("https://webakoof.com");
+        canonical.pathname = destination ?? url.pathname;
+        canonical.search = url.search;
+        return new Response(null, { status: 301, headers: { Location: canonical.href } });
+      }
       if (destination) {
         return new Response(null, {
           status: 301,

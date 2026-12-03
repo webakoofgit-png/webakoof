@@ -1,7 +1,7 @@
 ﻿import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/services/services-page";
 import { services, serviceFaqs } from "@/data/services";
-import { seo } from "@/lib/seo";
+import { organizationId, seo } from "@/lib/seo";
 import { serviceCopy } from "@/data/service-copy";
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/services/$slug")({
             "@type": "Service",
             name: s.title,
             description: s.description,
-            provider: { "@type": "Organization", name: "Webakoof" },
+            provider: { "@id": organizationId },
           },
           {
             "@type": "FAQPage",

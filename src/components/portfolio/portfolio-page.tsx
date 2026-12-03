@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowUpRight, Download } from "lucide-react";
 import { CTA, Heading, InnerHero } from "@/components/shared/page";
 import { type Project } from "@/data/projects";
+import { services } from "@/data/services";
 import { isWebsiteLive } from "@/lib/cms/availability";
 import { useContent } from "@/lib/cms/context";
 import type { PublicContent } from "@/lib/cms/public";
@@ -175,6 +176,7 @@ export function PortfolioPage() {
   );
 }
 export function ProjectDetailPage({ project: p }: { project: PublicContent["projects"][number] }) {
+  const relatedServices = services.filter((service) => p.services?.includes(service.slug));
   return (
     <>
       <InnerHero
@@ -308,6 +310,19 @@ export function ProjectDetailPage({ project: p }: { project: PublicContent["proj
               {p.result ||
                 "The direction prioritises useful information, recognisable branding and an easier journey towards enquiry or purchase."}
             </p>
+            {relatedServices.length > 0 && (
+              <nav aria-label="Related services">
+                <ul>
+                  {relatedServices.map((service) => (
+                    <li key={service.slug}>
+                      <Link to="/services/$slug" params={{ slug: service.slug }}>
+                        {service.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
         </div>
       </section>

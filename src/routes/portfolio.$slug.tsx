@@ -14,7 +14,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
       ? seo(
           p.metaTitle || `${p.name} — Website Design Portfolio`,
           p.metaDescription || p.description,
-          `/portfolio/${p.slug}`,
+          `/portfolio/${encodeURIComponent(p.slug)}`,
           undefined,
           p.ogImage,
         )
