@@ -11,6 +11,10 @@ type ServerEntry = {
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 const legacyPageRedirects = new Map([
+  ["/index.html", "/"],
+  ["/about.html", "/about"],
+  ["/case-study", "/portfolio"],
+  ["/case-study/", "/portfolio"],
   ["/portfolio.html", "/portfolio"],
   ["/services.html", "/services"],
   ["/contact.html", "/contact"],
@@ -67,7 +71,25 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     if (request.method === "GET" || request.method === "HEAD") {
       const url = new URL(request.url);
+      if (
+        url.pathname === "/student-registration-2/" ||
+        url.pathname === "/student-registration-2"
+      ) {
+        return new Response(
+          request.method === "HEAD" ? null : "This registration page has been removed.",
+          {
+            status: 410,
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+          },
+        );
+      }
       const destination = legacyPageRedirects.get(url.pathname);
+      if (url.hostname === "www.webakoof.com") {
+        const canonical = new URL("https://webakoof.com");
+        canonical.pathname = destination ?? url.pathname;
+        canonical.search = url.search;
+        return new Response(null, { status: 301, headers: { Location: canonical.href } });
+      }
       if (destination) {
         return new Response(null, {
           status: 301,

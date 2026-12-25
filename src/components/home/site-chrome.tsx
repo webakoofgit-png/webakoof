@@ -160,7 +160,7 @@ export function Navbar() {
             </div>
           ))}
         </nav>
-        <Link to="/contact" className="action header-cta">
+        <Link to="/contact" className="action header-cta" data-consultation>
           Get Free Consultation <ArrowUpRight size={17} />
         </Link>
         <Sheet open={open} onOpenChange={setOpen}>
@@ -206,7 +206,7 @@ export function Navbar() {
                 ),
               )}
             </nav>
-            <Link to="/contact" className="action" onClick={() => setOpen(false)}>
+            <Link to="/contact" className="action" data-consultation onClick={() => setOpen(false)}>
               Get Free Consultation <ArrowUpRight size={18} />
             </Link>
           </SheetContent>

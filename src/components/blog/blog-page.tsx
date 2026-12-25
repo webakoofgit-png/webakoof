@@ -4,8 +4,20 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { CTA, Heading, InnerHero } from "@/components/shared/page";
 import { type Article } from "@/data/blog";
+import { services } from "@/data/services";
 import { useContent } from "@/lib/cms/context";
 import type { PublicContent } from "@/lib/cms/public";
+
+const articleServices: Record<string, string> = {
+  "plan-a-business-website": "website-development",
+  "how-to-choose-the-right-domain-name": "website-development",
+  "ecommerce-product-page-checklist": "ecommerce-development",
+  "ecommerce-development-small-business-guide": "ecommerce-development",
+  "useful-website-measurement": "seo",
+  "seo-friendly-website-2026": "seo",
+  "website-redesign-warning-signs": "website-redesign",
+  "custom-admin-panel-website-management": "custom-web-development",
+};
 export function ArticleArt({ type }: { type: string }) {
   return (
     <div
@@ -189,6 +201,7 @@ export function BlogDetailPage({ article: a }: { article: PublicContent["article
               </section>
             ))
           )}
+          <RelatedService slug={articleServices[a.slug]} />
         </article>
       </div>
       <section className="section-space surface">
@@ -205,5 +218,18 @@ export function BlogDetailPage({ article: a }: { article: PublicContent["article
       </section>
       <CTA title="Have a question about your own website?" />
     </>
+  );
+}
+
+function RelatedService({ slug }: { slug: string | undefined }) {
+  const service = services.find((item) => item.slug === slug);
+  if (!service) return null;
+  return (
+    <p>
+      Related service{" "}
+      <Link to="/services/$slug" params={{ slug: service.slug }}>
+        {service.title}
+      </Link>
+    </p>
   );
 }

@@ -1,7 +1,7 @@
 export const serviceCopy: Record<string, { description: string; paragraphs: string[] }> = {
   "website-development": {
     description:
-      "Responsive website design and development from Webakoof, with custom layouts, enquiry forms, SEO-friendly structure and mobile performance.",
+      "Webakoof provides website design and development in Pune, including responsive layouts, enquiry forms and content management.",
     paragraphs: [
       "Webakoof designs responsive business websites that help visitors understand your services and take the next step. We plan page structure, navigation and enquiry forms around your customers, with layouts that work across mobile, tablet and desktop.",
       "Your website development scope can include content management, WhatsApp integration, analytics and technical SEO foundations. We agree the required pages and features before development, then review usability and performance before handover.",
@@ -25,7 +25,7 @@ export const serviceCopy: Record<string, { description: string; paragraphs: stri
   },
   seo: {
     description:
-      "Webakoof SEO services cover technical audits, keyword mapping, on-page optimisation, local search, content planning and transparent search reporting.",
+      "Webakoof offers SEO services in Pune, including technical audits, on-page optimisation, local search and content planning for search and AI discovery.",
     paragraphs: [
       "Our SEO services start with your website's technical foundations, customer search intent and existing content. We review crawl accessibility, page structure, internal links and local search information to identify useful improvements for organic search visibility.",
       "Keyword mapping and content planning connect relevant searches to helpful pages. We track agreed measures such as search impressions, clicks and enquiries, then use regular reviews to prioritise the next work. Search rankings depend on competition and search systems, so outcomes are measured without ranking guarantees.",

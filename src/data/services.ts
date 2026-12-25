@@ -149,9 +149,60 @@ export const services = existingServices.map((service, index) => ({
   title: index === 5 ? "Website Maintenance & AMC" : service.title,
 }));
 export type Service = (typeof services)[number];
+const buyingQuestions: Record<string, [string, string][]> = {
+  "website-development": [
+    [
+      "How much does website development cost in Pune?",
+      "A quote depends on the page count, design, content, editing needs and integrations. Ask for an itemised scope that covers launch, hosting and ongoing maintenance so you can compare proposals on the same basis.",
+    ],
+    [
+      "How long does it take to develop a business website?",
+      "The schedule depends on scope, content readiness and review rounds. An approval date for copy and design makes the launch timeline easier to estimate.",
+    ],
+    [
+      "What is the difference between static and dynamic websites?",
+      "Static pages are generated ahead of time. Dynamic pages can draw on data when requested, which helps with accounts, inventory or frequently updated listings. A project can combine both approaches.",
+    ],
+    [
+      "What is the difference between WordPress and React?",
+      "WordPress is a content management system with an editing interface. React is a library for building interfaces. A React site can use WordPress as its content source when the project needs both.",
+    ],
+  ],
+  "ecommerce-development": [
+    [
+      "What is included in e-commerce website development?",
+      "A store typically needs a catalogue, cart, checkout and order management. Confirm who handles product data, shipping rules, taxes and refunds before approving scope.",
+    ],
+    [
+      "Which payment gateways can be integrated into an e-commerce website?",
+      "The options depend on the store platform and the merchant account. Check supported payment methods, settlement currency, fees and refund workflows, then test successful and failed payments before launch.",
+    ],
+  ],
+  seo: [
+    [
+      "What is the difference between SEO, AEO and GEO?",
+      "SEO improves a site's visibility in search. AEO focuses on content that answers specific questions clearly. GEO focuses on content that generative search can use and cite. For Google, the same crawlability, indexing and content quality fundamentals apply.",
+    ],
+    [
+      "Can an existing website be optimized for AI search?",
+      "Yes. Start by checking whether important pages are accessible, indexable and eligible for snippets. Then make those pages more useful with clear explanations and first-hand examples that visitors can verify.",
+    ],
+  ],
+  "website-maintenance": [
+    [
+      "What is included in website AMC?",
+      "An annual maintenance contract sets out which recurring tasks are covered. Review backups, security updates, uptime monitoring, restoration and the process for requesting changes when comparing plans.",
+    ],
+    [
+      "Does Webakoof provide post-launch support?",
+      "Webakoof offers website maintenance and ongoing support. The tasks, response arrangements and duration depend on the agreed project scope or maintenance plan.",
+    ],
+  ],
+};
 export function serviceFaqs(service: Service) {
   return [
     [service.question, service.answer],
+    ...(buyingQuestions[service.slug] || []),
     [
       "How is the project priced?",
       "Pricing follows an agreed scope. We consider functionality, content, integrations and delivery requirements, then share a proposal with clear inclusions.",

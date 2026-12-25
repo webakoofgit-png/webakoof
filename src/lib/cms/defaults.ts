@@ -12,8 +12,7 @@ export const homepageDefaults: Record<string, Section> = Object.fromEntries(
       secondaryText: "Explore Our Work",
       secondaryUrl: "/portfolio",
       image: "/developer-office-hero.png",
-      imageAlt:
-        "Web developer building a website at a desktop computer in a bright modern office",
+      imageAlt: "Web developer building a website at a desktop computer in a bright modern office",
     },
     counters: {
       items: [
