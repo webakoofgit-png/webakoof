@@ -24,13 +24,14 @@
     "domutils": "4.1.0",
     "flatted": "3.6.1",
     "launch-editor": "2.14.2",
-    "seroval": "1.9.8",
+    "seroval": "1.9.10",
     "seroval-plugins": "1.7.8",
     "ws": "8.23.4",
     "semver@^6.0.0": "6.3.2",
     "semver@^7.0.0": "7.8.6",
-    "srvx@^1.0.0": "1.0.9",
-    "zod": "$zod"
+    "zod": "$zod",
+    "js-yaml": "4.3.3",
+    "srvx": "1.0.9"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
